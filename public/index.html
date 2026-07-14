@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sraa Hostel</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="logo.png" />
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <nav>
+
+      <!-- Logo -->
+      <div class="logo-container">
+        <img src="hostel 1.png" alt="Sraa Hostel Logo" class="logo-img" />
+        <h1 class="logo-text">Sraa Hostel</h1>
+      </div>
+
+      <!-- Links -->
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#profile">Profile</a></li>
+        <li><a href="#rooms">Rooms</a></li>
+        <li><a href="#booking">Booking</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <!-- Theme Button -->
+      <button id="themeToggle">🌙</button>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <img src="hostel 1.png" class="hero-logo" alt="Sraa Hostel Logo" />
+    <h2>Welcome to Sraa Hostel</h2>
+    <p>Comfortable & affordable living for students and professionals.</p>
+  </section>
+
+  <!-- Profile Section with Photos -->
+  <section id="profile" class="content">
+    <h2>Profile of Sraa Hostel</h2>
+    <p>Explore our hostel environment and facilities</p>
+
+    <div class="gallery">
+
+      <!-- Hostel Building Photo -->
+      <img src="hostel 1.png" alt="Hostel Building" />
+
+      <!-- Rooms + Dining + Washroom Photo -->
+      <img src="hostel 2.png" alt="Rooms and Facilities" />
+
+    </div>
+  </section>
+
+  <!-- Rooms Section -->
+  <section id="rooms" class="content">
+    <h2>Our Rooms</h2>
+
+    <div class="room-grid">
+
+      <div class="card">
+        <h3>Single Room</h3>
+        <p>₹6000 / month</p>
+        <p>Includes WiFi, AC, and private bathroom.</p>
+      </div>
+
+      <div class="card">
+        <h3>Double Sharing</h3>
+        <p>₹4000 / month</p>
+        <p>Spacious and comfortable for two persons.</p>
+      </div>
+
+      <div class="card">
+        <h3>Triple Sharing</h3>
+        <p>₹3000 / month</p>
+        <p>Budget-friendly with common facilities.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Booking Section -->
+  <section id="booking" class="content">
+    <h2>Book a Room</h2>
+
+    <form id="bookingForm">
+      <input type="text" name="name" placeholder="Your Name" required />
+      <input type="email" name="email" placeholder="Email" required />
+      <input type="tel" name="phone" placeholder="Phone Number" required />
+
+      <select name="roomType" required>
+        <option value="">Select Room Type</option>
+        <option value="Single">Single</option>
+        <option value="Double">Double</option>
+        <option value="Triple">Triple</option>
+      </select>
+
+      <button type="submit">Submit</button>
+    </form>
+
+    <p id="successMsg" class="success hidden">
+      Thank you! Your booking request for Sraa Hostel is saved.
+    </p>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="content">
+    <h2>Contact Us</h2>
+    <p>Email: <a href="mailto:info@sraahostel.com">info@sraahostel.com</a></p>
+    <p>Phone: +91 98765 43210</p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Sraa Hostel. All rights reserved.</p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+
+</body>
+</html>
