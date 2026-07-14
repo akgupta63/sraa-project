@@ -1,0 +1,466 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    color: #1f2937;
+}
+
+.admin-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar {
+    width: 250px;
+    min-height: 100vh;
+    background: #111827;
+    color: white;
+    padding: 30px 20px;
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+
+.logo {
+    margin-bottom: 50px;
+}
+
+.logo h2 {
+    font-size: 30px;
+    color: #f59e0b;
+}
+
+.logo p {
+    font-size: 14px;
+    color: #9ca3af;
+    margin-top: 5px;
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.menu-item {
+    text-decoration: none;
+    color: #d1d5db;
+    padding: 14px 16px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.menu-item:hover,
+.menu-item.active {
+    background: #f59e0b;
+    color: #111827;
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+.main-content {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    padding: 35px;
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.admin-header h1 {
+    font-size: 32px;
+    margin-bottom: 5px;
+}
+
+.admin-header p {
+    color: #6b7280;
+}
+
+.admin-profile {
+    background: white;
+    padding: 12px 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    font-weight: bold;
+}
+
+/* =========================
+   DASHBOARD CARDS
+========================= */
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-bottom: 35px;
+}
+
+.dashboard-card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.06);
+    transition: transform 0.3s;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+}
+
+.dashboard-card h3 {
+    color: #6b7280;
+    font-size: 16px;
+    margin-bottom: 18px;
+}
+
+.dashboard-card p {
+    font-size: 36px;
+    font-weight: bold;
+    color: #111827;
+}
+
+/* =========================
+   BOOKING SECTION
+========================= */
+
+.booking-section {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.06);
+}
+
+.booking-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 20px;
+}
+
+.booking-header h2 {
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.booking-header p {
+    color: #6b7280;
+}
+
+#searchBooking {
+    width: 280px;
+    padding: 12px 15px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+}
+
+#searchBooking:focus {
+    border-color: #f59e0b;
+}
+
+/* =========================
+   BOOKING TABLE
+========================= */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead {
+    background: #f9fafb;
+}
+
+th,
+td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+th {
+    color: #4b5563;
+    font-size: 14px;
+}
+
+td {
+    font-size: 14px;
+}
+
+tbody tr:hover {
+    background: #f9fafb;
+}
+
+/* =========================
+   STATUS
+========================= */
+
+.status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.status-pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.status-confirmed {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+/* =========================
+   CONFIRM BUTTON
+========================= */
+
+.confirm-btn {
+    border: none;
+    background: #d1fae5;
+    color: #065f46;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-right: 8px;
+    transition: 0.3s;
+}
+
+.confirm-btn:hover {
+    background: #10b981;
+    color: white;
+}
+
+/* =========================
+   DELETE BUTTON
+========================= */
+
+.delete-btn {
+    border: none;
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.delete-btn:hover {
+    background: #ef4444;
+    color: white;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+    .sidebar {
+        width: 200px;
+    }
+
+    .main-content {
+        margin-left: 200px;
+        width: calc(100% - 200px);
+        padding: 25px;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+    .sidebar {
+        position: static;
+        width: 100%;
+        min-height: auto;
+    }
+
+    .admin-container {
+        flex-direction: column;
+    }
+
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+        padding: 20px;
+    }
+
+    .booking-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    #searchBooking {
+        width: 100%;
+    }
+
+    .admin-header {
+        align-items: flex-start;
+        gap: 20px;
+    }
+}
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logout-btn {
+    border: none;
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.logout-btn:hover {
+    background: #ef4444;
+    color: white;
+}
+
+/* =========================
+   ROOM MANAGEMENT
+========================= */
+
+.room-form {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    align-items: end;
+}
+
+.room-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.room-form-group label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #374151;
+}
+
+.room-form-group input,
+.room-form-group select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    background: white;
+}
+
+.room-form-group input:focus,
+.room-form-group select:focus {
+    border-color: #f59e0b;
+}
+
+.room-submit-btn {
+    border: none;
+    background: #f59e0b;
+    color: #111827;
+    padding: 13px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.room-submit-btn:hover {
+    background: #d97706;
+    color: white;
+}
+
+.room-cancel-btn {
+    display: none;
+    border: none;
+    background: #e5e7eb;
+    color: #374151;
+    padding: 13px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.room-list-section {
+    margin-top: 30px;
+}
+
+#roomMessage {
+    margin-top: 20px;
+    font-size: 14px;
+    min-height: 18px;
+}
+
+.room-status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.room-available {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.room-occupied {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.edit-btn {
+    border: none;
+    background: #dbeafe;
+    color: #1d4ed8;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-right: 8px;
+}
+
+.edit-btn:hover {
+    background: #2563eb;
+    color: white;
+}
+
+@media (max-width: 1000px) {
+    .room-form {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    .room-form {
+        grid-template-columns: 1fr;
+    }
+}

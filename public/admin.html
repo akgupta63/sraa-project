@@ -1,42 +1,225 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sraa Hostel Admin</title>
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sraa Hostel Admin Dashboard</title>
+
+    <link rel="stylesheet" href="admin.css">
 </head>
 
 <body>
 
-<h1 style="text-align:center;margin-top:20px;">
-Sraa Hostel Admin Dashboard
-</h1>
+    <div class="admin-container">
 
-<table border="1" width="90%" align="center" cellpadding="10">
+        <!-- ================= SIDEBAR ================= -->
 
-<thead>
+        <aside class="sidebar">
 
-<tr>
+            <div class="logo">
+                <h2>SRAA</h2>
+                <p>Hostel Admin</p>
+            </div>
 
-<th>Name</th>
-<th>Email</th>
-<th>Phone</th>
-<th>Room</th>
-<th>Date</th>
-<th>Delete</th>
+            <nav class="sidebar-menu">
 
-</tr>
+                <a href="/admin.html" class="menu-item active">
+                    Dashboard
+                </a>
 
-</thead>
+                <a href="#bookings" class="menu-item">
+                    Bookings
+                </a>
 
-<tbody id="bookingTable">
+                <a href="/rooms.html" class="menu-item">
+                    Rooms
+                </a>
 
-</tbody>
+                <a href="/" class="menu-item">
+                    View Website
+                </a>
 
-</table>
+            </nav>
 
-<script src="admin.js"></script>
+        </aside>
+
+
+        <!-- ================= MAIN CONTENT ================= -->
+
+        <main class="main-content">
+
+            <!-- ================= HEADER ================= -->
+
+            <header class="admin-header">
+
+                <div>
+                    <h1>Dashboard</h1>
+
+                    <p>
+                        Welcome to Sraa Hostel Admin Panel
+                    </p>
+                </div>
+
+                <div class="admin-profile">
+
+                    <span id="adminUsername">
+                        Admin
+                    </span>
+
+                    <button
+                        id="logoutBtn"
+                        class="logout-btn"
+                    >
+                        Logout
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- ================= DASHBOARD CARDS ================= -->
+
+            <section class="dashboard-cards">
+
+                <div class="dashboard-card">
+
+                    <h3>Total Bookings</h3>
+
+                    <p id="totalBookings">
+                        0
+                    </p>
+
+                </div>
+
+
+                <div class="dashboard-card">
+
+                    <h3>Pending Bookings</h3>
+
+                    <p id="pendingBookings">
+                        0
+                    </p>
+
+                </div>
+
+
+                <div class="dashboard-card">
+
+                    <h3>Confirmed Bookings</h3>
+
+                    <p id="confirmedBookings">
+                        0
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= BOOKING MANAGEMENT ================= -->
+
+            <section
+                class="booking-section"
+                id="bookings"
+            >
+
+                <div class="booking-header">
+
+                    <div>
+
+                        <h2>
+                            Booking Management
+                        </h2>
+
+                        <p>
+                            Manage hostel booking requests
+                        </p>
+
+                    </div>
+
+
+                    <input
+                        type="text"
+                        id="searchBooking"
+                        placeholder="Search booking..."
+                    >
+
+                </div>
+
+
+                <!-- ================= BOOKING TABLE ================= -->
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Name
+                                </th>
+
+                                <th>
+                                    Phone
+                                </th>
+
+                                <th>
+                                    Email
+                                </th>
+
+                                <th>
+                                    Room Type
+                                </th>
+
+                                <th>
+                                    Assigned Room
+                                </th>
+
+                                <th>
+                                    Status
+                                </th>
+
+                                <th>
+                                    Action
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="bookingTableBody">
+
+                            <tr>
+
+                                <td colspan="7">
+                                    Loading bookings...
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script src="admin.js"></script>
 
 </body>
+
 </html>

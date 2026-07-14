@@ -97,12 +97,9 @@
       <input type="email" name="email" placeholder="Email" required />
       <input type="tel" name="phone" placeholder="Phone Number" required />
 
-      <select name="roomType" required>
-        <option value="">Select Room Type</option>
-        <option value="Single">Single</option>
-        <option value="Double">Double</option>
-        <option value="Triple">Triple</option>
-      </select>
+      <select name="roomType" id="roomType" required>
+  <option value="">Loading available rooms...</option>
+</select>
 
       <button type="submit">Submit</button>
     </form>

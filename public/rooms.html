@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SRAA Room Management</title>
+
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+    <div class="admin-container">
+
+        <aside class="sidebar">
+
+            <div class="logo">
+                <h2>SRAA</h2>
+                <p>Hostel Admin</p>
+            </div>
+
+            <nav class="sidebar-menu">
+
+                <a href="/admin.html" class="menu-item">
+                    Dashboard
+                </a>
+
+                <a href="/admin.html#bookings" class="menu-item">
+                    Bookings
+                </a>
+
+                <a href="/rooms.html" class="menu-item active">
+                    Rooms
+                </a>
+
+                <a href="/" class="menu-item">
+                    View Website
+                </a>
+
+            </nav>
+
+        </aside>
+
+
+        <main class="main-content">
+
+            <header class="admin-header">
+
+                <div>
+                    <h1>Room Management</h1>
+                    <p>Manage SRAA Hostel rooms</p>
+                </div>
+
+                <div class="admin-profile">
+                    <span id="adminUsername">Admin</span>
+
+                    <button id="logoutBtn" class="logout-btn">
+                        Logout
+                    </button>
+                </div>
+
+            </header>
+
+
+            <section class="booking-section">
+
+                <div class="booking-header">
+
+                    <div>
+                        <h2>Add New Room</h2>
+                        <p>Create and manage hostel rooms</p>
+                    </div>
+
+                </div>
+
+
+                <form id="roomForm" class="room-form">
+
+                    <input
+                        type="hidden"
+                        id="roomId"
+                    >
+
+                    <div class="room-form-group">
+
+                        <label for="roomNumber">
+                            Room Number
+                        </label>
+
+                        <input
+                            type="text"
+                            id="roomNumber"
+                            placeholder="Example: 101"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="room-form-group">
+
+                        <label for="roomType">
+                            Room Type
+                        </label>
+
+                        <select id="roomType" required>
+
+                            <option value="">
+                                Select Room Type
+                            </option>
+
+                            <option value="Single">
+                                Single
+                            </option>
+
+                            <option value="Double">
+                                Double
+                            </option>
+
+                            <option value="Triple">
+                                Triple
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="room-form-group">
+
+                        <label for="roomPrice">
+                            Price
+                        </label>
+
+                        <input
+                            type="number"
+                            id="roomPrice"
+                            placeholder="Example: 5000"
+                            min="0"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="room-form-group">
+
+                        <label for="roomAvailability">
+                            Availability
+                        </label>
+
+                        <select id="roomAvailability">
+
+                            <option value="Available">
+                                Available
+                            </option>
+
+                            <option value="Occupied">
+                                Occupied
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="room-submit-btn"
+                        id="roomSubmitBtn"
+                    >
+                        Add Room
+                    </button>
+
+                    <button
+                        type="button"
+                        class="room-cancel-btn"
+                        id="cancelEditBtn"
+                    >
+                        Cancel Edit
+                    </button>
+
+                </form>
+
+                <p id="roomMessage"></p>
+
+            </section>
+
+
+            <section class="booking-section room-list-section">
+
+                <div class="booking-header">
+
+                    <div>
+                        <h2>All Rooms</h2>
+                        <p>View and manage hostel rooms</p>
+                    </div>
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Room Number</th>
+                                <th>Room Type</th>
+                                <th>Price</th>
+                                <th>Availability</th>
+                                <th>Action</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="roomTableBody">
+
+                            <tr>
+                                <td colspan="5">
+                                    Loading rooms...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="rooms.js"></script>
+
+</body>
+
+</html>

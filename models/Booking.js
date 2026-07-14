@@ -22,6 +22,17 @@ const bookingSchema = new mongoose.Schema(
       required: true,
       enum: ["Single", "Double", "Triple"],
     },
+
+    status: {
+      type: String,
+      enum: ["Pending", "Confirmed"],
+      default: "Pending",
+    },
+
+    assignedRoom: {
+      type: String,
+      default: null,
+    },
   },
   {
     timestamps: true,
