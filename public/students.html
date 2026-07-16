@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sraa Hostel Students</title>
+
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+    <div class="admin-container">
+
+        <!-- Sidebar -->
+
+        <aside class="sidebar">
+
+            <div class="logo">
+                <h2>SRAA</h2>
+                <p>Hostel Admin</p>
+            </div>
+
+            <nav class="sidebar-menu">
+
+                <a href="/admin.html" class="menu-item">
+                    Dashboard
+                </a>
+
+                <a href="/admin.html#bookings" class="menu-item">
+                    Bookings
+                </a>
+
+                <a href="/rooms.html" class="menu-item">
+                    Rooms
+                </a>
+
+                <a href="/students.html" class="menu-item active">
+                    Students
+                </a>
+
+                <a href="/" class="menu-item">
+                    View Website
+                </a>
+
+            </nav>
+
+        </aside>
+
+
+        <!-- Main Content -->
+
+        <main class="main-content">
+
+            <!-- Header -->
+
+            <header class="admin-header">
+
+                <div>
+                    <h1>Student Management</h1>
+
+                    <p>
+                        Manage SRAA Hostel residents
+                    </p>
+                </div>
+
+                <div class="admin-profile">
+
+                    <span id="adminUsername">
+                        Admin
+                    </span>
+
+                    <button
+                        id="logoutBtn"
+                        class="logout-btn"
+                    >
+                        Logout
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- Student Section -->
+
+            <section class="booking-section">
+
+                <div class="booking-header">
+
+                    <div>
+                        <h2>All Students</h2>
+
+                        <p>
+                            View and manage hostel students
+                        </p>
+                    </div>
+
+
+                    <!-- Student Filters -->
+
+                    <div class="student-filters">
+
+                        <button
+                            class="student-filter-btn active"
+                            data-status="All"
+                        >
+                            All
+                        </button>
+
+                        <button
+                            class="student-filter-btn"
+                            data-status="Checked In"
+                        >
+                            Checked In
+                        </button>
+
+                        <button
+                            class="student-filter-btn"
+                            data-status="Checked Out"
+                        >
+                            Checked Out
+                        </button>
+
+                    </div>
+
+
+                    <!-- Search Student -->
+
+                    <input
+                        type="text"
+                        id="searchStudent"
+                        placeholder="Search student..."
+                    >
+
+                </div>
+
+
+                <!-- Student Table -->
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Name</th>
+                                <th>Phone</th>
+                                <th>Email</th>
+                                <th>Room</th>
+                                <th>Room Type</th>
+                                <th>Check In</th>
+                                <th>Check Out</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="studentTableBody">
+
+                            <tr>
+                                <td colspan="9">
+                                    Loading students...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <script src="students.js"></script>
+
+</body>
+
+</html>

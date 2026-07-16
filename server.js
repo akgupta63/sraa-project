@@ -9,6 +9,7 @@ const jwt = require("jsonwebtoken");
 const Booking = require("./models/Booking");
 const Admin = require("./models/Admin");
 const Room = require("./models/Room");
+const Student = require("./models/Student");
 
 dotenv.config();
 
@@ -205,20 +206,50 @@ app.get(
   protectAdmin,
   async (req, res) => {
     try {
+
       const bookings = await Booking.find().sort({
         createdAt: -1,
       });
 
+      const bookingsWithRoomStatus = await Promise.all(
+
+        bookings.map(async (booking) => {
+
+          let roomOccupied = false;
+
+          if (booking.assignedRoom) {
+
+            const student = await Student.findOne({
+              roomNumber: booking.assignedRoom,
+              status: "Checked In",
+            });
+
+            roomOccupied = !!student;
+
+          }
+
+          return {
+            ...booking.toObject(),
+            roomOccupied,
+          };
+
+        })
+
+      );
+
       res.status(200).json({
         success: true,
-        bookings,
+        bookings: bookingsWithRoomStatus,
       });
+
     } catch (error) {
+
       res.status(500).json({
         success: false,
         message: "Could not fetch bookings",
         error: error.message,
       });
+
     }
   }
 );
@@ -231,6 +262,7 @@ app.patch(
   protectAdmin,
   async (req, res) => {
     try {
+
       const { status } = req.body;
 
       if (!["Pending", "Confirmed"].includes(status)) {
@@ -240,7 +272,9 @@ app.patch(
         });
       }
 
-      const booking = await Booking.findById(req.params.id);
+      const booking = await Booking.findById(
+        req.params.id
+      );
 
       if (!booking) {
         return res.status(404).json({
@@ -250,6 +284,7 @@ app.patch(
       }
 
       if (status === "Confirmed") {
+
         if (booking.status === "Confirmed") {
           return res.status(400).json({
             success: false,
@@ -257,16 +292,14 @@ app.patch(
           });
         }
 
-        const availableRoom = await Room.findOneAndUpdate(
+        // Sirf available room find karo
+        const availableRoom = await Room.findOne(
           {
             roomType: booking.roomType,
             availability: "Available",
           },
+          null,
           {
-            availability: "Occupied",
-          },
-          {
-            new: true,
             sort: {
               roomNumber: 1,
             },
@@ -280,26 +313,119 @@ app.patch(
           });
         }
 
+        // Booking confirm karo
         booking.status = "Confirmed";
-        booking.assignedRoom = availableRoom.roomNumber;
+        booking.assignedRoom =
+          availableRoom.roomNumber;
 
         await booking.save();
       }
 
       res.status(200).json({
         success: true,
-        message: "Booking confirmed and room assigned successfully",
+        message:
+          "Booking confirmed and room assigned successfully",
         booking,
       });
+
     } catch (error) {
+
       res.status(500).json({
         success: false,
         message: "Status update failed",
         error: error.message,
       });
+
     }
   }
 );
+
+
+// ================= CHECK IN BOOKING =================
+
+app.post(
+  "/api/bookings/:id/check-in",
+  protectAdmin,
+  async (req, res) => {
+    try {
+      const booking = await Booking.findById(req.params.id);
+
+      if (!booking) {
+        return res.status(404).json({
+          success: false,
+          message: "Booking not found",
+        });
+      }
+
+      if (booking.status !== "Confirmed") {
+        return res.status(400).json({
+          success: false,
+          message:
+            "Only confirmed bookings can be checked in",
+        });
+      }
+
+      if (!booking.assignedRoom) {
+        return res.status(400).json({
+          success: false,
+          message:
+            "No room is assigned to this booking",
+        });
+      }
+
+      const existingStudent = await Student.findOne({
+        roomNumber: booking.assignedRoom,
+        status: "Checked In",
+      });
+
+      if (existingStudent) {
+        return res.status(400).json({
+          success: false,
+          message:
+            `Room ${booking.assignedRoom} is already occupied`,
+        });
+      }
+
+      const student = new Student({
+        name: booking.name,
+        email: booking.email,
+        phone: booking.phone,
+        roomNumber: booking.assignedRoom,
+        roomType: booking.roomType,
+      });
+
+      const savedStudent = await student.save();
+
+      // Room ko Occupied mark karo
+      await Room.findOneAndUpdate(
+        { roomNumber: booking.assignedRoom },
+        {
+          availability: "Occupied",
+        }
+      );
+
+      // Booking ko Check In ke baad complete mark karo
+      booking.status = "Checked In";
+      await booking.save();
+
+      res.status(201).json({
+        success: true,
+        message: "Student checked in successfully",
+        student: savedStudent,
+      });
+
+    } catch (error) {
+
+      res.status(500).json({
+        success: false,
+        message: "Check-in failed",
+        error: error.message,
+      });
+
+    }
+  }
+);
+
 
 // ================= DELETE BOOKING =================
 
@@ -336,8 +462,153 @@ app.delete(
 
 
 // ======================================================
+//                  STUDENT MANAGEMENT
+// ======================================================
+
+
+// ================= GET ALL STUDENTS =================
+
+app.get(
+  "/api/students",
+  protectAdmin,
+  async (req, res) => {
+    try {
+      const students = await Student.find().sort({
+        createdAt: -1,
+      });
+
+      res.status(200).json({
+        success: true,
+        students,
+      });
+    } catch (error) {
+      res.status(500).json({
+        success: false,
+        message: "Could not fetch students",
+        error: error.message,
+      });
+    }
+  }
+);
+// ================= CHECK OUT STUDENT =================
+
+app.patch(
+  "/api/students/:id/check-out",
+  protectAdmin,
+  async (req, res) => {
+    try {
+      const student = await Student.findById(
+        req.params.id
+      );
+
+      if (!student) {
+        return res.status(404).json({
+          success: false,
+          message: "Student not found",
+        });
+      }
+
+      if (student.status === "Checked Out") {
+        return res.status(400).json({
+          success: false,
+          message: "Student is already checked out",
+        });
+      }
+
+      const room = await Room.findOne({
+        roomNumber: student.roomNumber,
+      });
+
+      if (!room) {
+        return res.status(404).json({
+          success: false,
+          message: "Assigned room not found",
+        });
+      }
+
+      student.status = "Checked Out";
+      student.checkOutDate = new Date();
+
+      room.availability = "Available";
+
+      await student.save();
+      await room.save();
+
+      res.status(200).json({
+        success: true,
+        message: "Student checked out successfully",
+        student,
+        room,
+      });
+    } catch (error) {
+      res.status(500).json({
+        success: false,
+        message: "Check-out failed",
+        error: error.message,
+      });
+    }
+  }
+);
+// ======================================================
+//                  DASHBOARD ANALYTICS
+// ======================================================
+
+app.get(
+  "/api/dashboard/stats",
+  protectAdmin,
+  async (req, res) => {
+    try {
+      const totalRooms = await Room.countDocuments();
+
+      const availableRooms =
+        await Room.countDocuments({
+          availability: "Available",
+        });
+
+      const occupiedRooms =
+        await Room.countDocuments({
+          availability: "Occupied",
+        });
+
+      const totalBookings =
+        await Booking.countDocuments();
+
+      const checkedInStudents =
+        await Student.countDocuments({
+          status: "Checked In",
+        });
+
+      const checkedOutStudents =
+        await Student.countDocuments({
+          status: "Checked Out",
+        });
+
+      res.status(200).json({
+        success: true,
+
+        stats: {
+          totalRooms,
+          availableRooms,
+          occupiedRooms,
+          totalBookings,
+          checkedInStudents,
+          checkedOutStudents,
+        },
+      });
+
+    } catch (error) {
+      res.status(500).json({
+        success: false,
+        message: "Could not load dashboard stats",
+        error: error.message,
+      });
+    }
+  }
+);
+// ======================================================
 //                  ROOM MANAGEMENT
 // ======================================================
+
 
 // ================= PUBLIC AVAILABLE ROOMS =================
 
@@ -361,6 +632,7 @@ app.get("/api/public/rooms", async (req, res) => {
     });
   }
 });
+
 
 // ================= CREATE ROOM =================
 
@@ -413,7 +685,6 @@ app.post(
         message: "Room added successfully",
         room: savedRoom,
       });
-
     } catch (error) {
       res.status(500).json({
         success: false,
@@ -432,21 +703,45 @@ app.get(
   protectAdmin,
   async (req, res) => {
     try {
+
       const rooms = await Room.find().sort({
         roomNumber: 1,
       });
 
+      const roomsWithStudents = await Promise.all(
+
+        rooms.map(async (room) => {
+
+          const currentStudent =
+            await Student.findOne({
+              roomNumber: room.roomNumber,
+              status: "Checked In",
+            }).select(
+              "name phone checkInDate"
+            );
+
+          return {
+            ...room.toObject(),
+            currentStudent,
+          };
+
+        })
+
+      );
+
       res.status(200).json({
         success: true,
-        rooms,
+        rooms: roomsWithStudents,
       });
 
     } catch (error) {
+
       res.status(500).json({
         success: false,
         message: "Could not fetch rooms",
         error: error.message,
       });
+
     }
   }
 );
@@ -507,7 +802,6 @@ app.put(
         message: "Room updated successfully",
         room: updatedRoom,
       });
-
     } catch (error) {
       res.status(500).json({
         success: false,
@@ -542,7 +836,6 @@ app.delete(
         success: true,
         message: "Room deleted successfully",
       });
-
     } catch (error) {
       res.status(500).json({
         success: false,

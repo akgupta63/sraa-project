@@ -82,7 +82,7 @@ async function loadRooms() {
 
         roomTableBody.innerHTML = `
             <tr>
-                <td colspan="5">
+                <td colspan="7">
                     Could not load rooms
                 </td>
             </tr>
@@ -94,12 +94,14 @@ async function loadRooms() {
 // ================= DISPLAY ROOMS =================
 
 function displayRooms() {
+
     roomTableBody.innerHTML = "";
 
     if (allRooms.length === 0) {
+
         roomTableBody.innerHTML = `
             <tr>
-                <td colspan="5">
+                <td colspan="7">
                     No rooms found
                 </td>
             </tr>
@@ -109,13 +111,27 @@ function displayRooms() {
     }
 
     allRooms.forEach((room) => {
+
         const availabilityClass =
             room.availability === "Available"
                 ? "room-available"
                 : "room-occupied";
 
+        const studentName =
+            room.currentStudent
+                ? room.currentStudent.name
+                : "Not Assigned";
+
+        const checkInDate =
+            room.currentStudent
+                ? new Date(
+                    room.currentStudent.checkInDate
+                  ).toLocaleDateString("en-IN")
+                : "-";
+
         roomTableBody.innerHTML += `
             <tr>
+
                 <td>${room.roomNumber}</td>
 
                 <td>${room.roomType}</td>
@@ -129,6 +145,15 @@ function displayRooms() {
                 </td>
 
                 <td>
+                    <strong>${studentName}</strong>
+                </td>
+
+                <td>
+                    ${checkInDate}
+                </td>
+
+                <td>
+
                     <button
                         class="edit-btn"
                         onclick="editRoom('${room._id}')"
@@ -142,10 +167,13 @@ function displayRooms() {
                     >
                         Delete
                     </button>
+
                 </td>
+
             </tr>
         `;
     });
+
 }
 
 

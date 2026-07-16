@@ -13,7 +13,9 @@ document
     .addEventListener("click", logoutAdmin);
 
 let allBookings = [];
-
+let dashboardStats = {};
+let roomChart = null;
+let studentChart = null;
 
 // ================= LOGOUT ADMIN =================
 
@@ -64,7 +66,9 @@ async function loadBookings() {
 
         displayBookings(allBookings);
 
-        updateDashboard();
+await loadDashboardStats();
+
+updateDashboard();
 
     } catch (error) {
         console.error(
@@ -88,6 +92,7 @@ async function loadBookings() {
 // ================= DISPLAY BOOKINGS =================
 
 function displayBookings(bookings) {
+
     const table = document.getElementById(
         "bookingTableBody"
     );
@@ -95,6 +100,7 @@ function displayBookings(bookings) {
     table.innerHTML = "";
 
     if (bookings.length === 0) {
+
         table.innerHTML = `
             <tr>
                 <td colspan="7">
@@ -107,16 +113,21 @@ function displayBookings(bookings) {
     }
 
     bookings.forEach((booking) => {
+
         const bookingStatus =
             booking.status || "Pending";
 
         const assignedRoom =
             booking.assignedRoom || "Not Assigned";
 
-        const statusClass =
-            bookingStatus === "Confirmed"
-                ? "status-confirmed"
-                : "status-pending";
+        let statusClass = "status-pending";
+
+        if (
+            bookingStatus === "Confirmed" ||
+            bookingStatus === "Checked In"
+        ) {
+            statusClass = "status-confirmed";
+        }
 
         const confirmButton =
             bookingStatus === "Pending"
@@ -129,6 +140,28 @@ function displayBookings(bookings) {
                     </button>
                   `
                 : "";
+
+        const checkInButton =
+    bookingStatus === "Confirmed"
+        ? (
+            booking.roomOccupied
+                ? `
+                    <span
+                        class="status status-pending"
+                    >
+                        Room Occupied
+                    </span>
+                  `
+                : `
+                    <button
+                        class="checkin-btn"
+                        onclick="checkInBooking('${booking._id}')"
+                    >
+                        Check In
+                    </button>
+                  `
+        )
+        : "";
 
         table.innerHTML += `
             <tr>
@@ -162,7 +195,10 @@ function displayBookings(bookings) {
                 </td>
 
                 <td>
+
                     ${confirmButton}
+
+                    ${checkInButton}
 
                     <button
                         class="delete-btn"
@@ -170,41 +206,209 @@ function displayBookings(bookings) {
                     >
                         Delete
                     </button>
+
                 </td>
 
             </tr>
         `;
+
     });
+
 }
 
+// ================= LOAD DASHBOARD STATS =================
+
+async function loadDashboardStats() {
+
+    try {
+
+        const response = await fetch(
+            "/api/dashboard/stats",
+            {
+                headers: {
+                    Authorization: `Bearer ${adminToken}`,
+                },
+            }
+        );
+
+        if (handleUnauthorized(response)) {
+            return;
+        }
+
+        const data = await response.json();
+
+        if (!data.success) {
+            throw new Error(
+                data.message ||
+                "Could not load dashboard stats"
+            );
+        }
+
+        dashboardStats = data.stats;
+
+    } catch (error) {
+
+        console.error(
+            "Dashboard Stats Error:",
+            error
+        );
+
+    }
+
+}
 
 // ================= UPDATE DASHBOARD =================
 
 function updateDashboard() {
-    const pendingBookings = allBookings.filter(
-        (booking) =>
-            !booking.status ||
-            booking.status === "Pending"
-    ).length;
 
-    const confirmedBookings = allBookings.filter(
-        (booking) =>
-            booking.status === "Confirmed"
-    ).length;
+    document.getElementById(
+        "totalRooms"
+    ).textContent =
+        dashboardStats.totalRooms || 0;
+
+    document.getElementById(
+        "availableRooms"
+    ).textContent =
+        dashboardStats.availableRooms || 0;
+
+    document.getElementById(
+        "occupiedRooms"
+    ).textContent =
+        dashboardStats.occupiedRooms || 0;
 
     document.getElementById(
         "totalBookings"
-    ).textContent = allBookings.length;
+    ).textContent =
+        dashboardStats.totalBookings || 0;
 
     document.getElementById(
-        "pendingBookings"
-    ).textContent = pendingBookings;
+        "checkedInStudents"
+    ).textContent =
+        dashboardStats.checkedInStudents || 0;
 
     document.getElementById(
-        "confirmedBookings"
-    ).textContent = confirmedBookings;
+        "checkedOutStudents"
+    ).textContent =
+        dashboardStats.checkedOutStudents || 0;
+renderCharts();
+
 }
+// ================= CHARTS =================
 
+function renderCharts() {
+
+    if (roomChart) {
+        roomChart.destroy();
+    }
+
+    if (studentChart) {
+        studentChart.destroy();
+    }
+
+    const roomCtx =
+        document
+            .getElementById("roomChart")
+            .getContext("2d");
+
+    roomChart = new Chart(roomCtx, {
+
+        type: "doughnut",
+
+        data: {
+
+            labels: [
+                "Available",
+                "Occupied",
+            ],
+
+            datasets: [{
+
+                data: [
+
+                    dashboardStats.availableRooms,
+
+                    dashboardStats.occupiedRooms,
+
+                ],
+
+                backgroundColor: [
+                    "#22c55e",
+                    "#ef4444",
+                ],
+
+            }],
+
+        },
+
+        options: {
+
+            responsive: true,
+
+            plugins: {
+
+                legend: {
+                    position: "bottom",
+                },
+
+            },
+
+        },
+
+    });
+
+
+    const studentCtx =
+        document
+            .getElementById("studentChart")
+            .getContext("2d");
+
+    studentChart = new Chart(studentCtx, {
+
+        type: "pie",
+
+        data: {
+
+            labels: [
+                "Checked In",
+                "Checked Out",
+            ],
+
+            datasets: [{
+
+                data: [
+
+                    dashboardStats.checkedInStudents,
+
+                    dashboardStats.checkedOutStudents,
+
+                ],
+
+                backgroundColor: [
+                    "#3b82f6",
+                    "#f59e0b",
+                ],
+
+            }],
+
+        },
+
+        options: {
+
+            responsive: true,
+
+            plugins: {
+
+                legend: {
+                    position: "bottom",
+                },
+
+            },
+
+        },
+
+    });
+
+}
 
 // ================= SEARCH BOOKINGS =================
 
@@ -305,7 +509,9 @@ async function confirmBooking(id) {
 
         displayBookings(allBookings);
 
-        updateDashboard();
+await loadDashboardStats();
+
+updateDashboard();
 
         alert(
             `Booking confirmed successfully. Room ${data.booking.assignedRoom} assigned.`
@@ -324,6 +530,68 @@ async function confirmBooking(id) {
 }
 
 
+// ================= CHECK IN BOOKING =================
+
+async function checkInBooking(id) {
+
+    const confirmCheckIn = confirm(
+        "Check in this student to the assigned room?"
+    );
+
+    if (!confirmCheckIn) {
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            `/api/bookings/${id}/check-in`,
+            {
+                method: "POST",
+
+                headers: {
+                    Authorization: `Bearer ${adminToken}`,
+                },
+            }
+        );
+
+        if (handleUnauthorized(response)) {
+            return;
+        }
+
+        const data = await response.json();
+
+        if (!data.success) {
+
+            alert(
+                data.message ||
+                "Could not check in student"
+            );
+
+            return;
+        }
+
+        // Reload dashboard data
+        await loadBookings();
+
+        alert(
+            `Check-in successful. ${data.student.name} is now staying in Room ${data.student.roomNumber}.`
+        );
+
+    } catch (error) {
+
+        console.error(
+            "Check-in error:",
+            error
+        );
+
+        alert(
+            "Could not check in student"
+        );
+
+    }
+
+}
 // ================= DELETE BOOKING =================
 
 async function deleteBooking(id) {
@@ -370,7 +638,9 @@ async function deleteBooking(id) {
 
         displayBookings(allBookings);
 
-        updateDashboard();
+await loadDashboardStats();
+
+updateDashboard();
 
         alert(
             "Booking deleted successfully"

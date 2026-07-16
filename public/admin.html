@@ -37,6 +37,10 @@
                     Rooms
                 </a>
 
+                <a href="/students.html" class="menu-item">
+                    Students
+                </a>
+
                 <a href="/" class="menu-item">
                     View Website
                 </a>
@@ -80,39 +84,84 @@
             </header>
 
 
-            <!-- ================= DASHBOARD CARDS ================= -->
+            <!-- ================= DASHBOARD ANALYTICS ================= -->
 
             <section class="dashboard-cards">
 
                 <div class="dashboard-card">
+                    <h3>Total Rooms</h3>
+                    <p id="totalRooms">0</p>
+                </div>
 
+                <div class="dashboard-card">
+                    <h3>Available Rooms</h3>
+                    <p id="availableRooms">0</p>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Occupied Rooms</h3>
+                    <p id="occupiedRooms">0</p>
+                </div>
+
+                <div class="dashboard-card">
                     <h3>Total Bookings</h3>
+                    <p id="totalBookings">0</p>
+                </div>
 
-                    <p id="totalBookings">
-                        0
-                    </p>
+                <div class="dashboard-card">
+                    <h3>Checked In Students</h3>
+                    <p id="checkedInStudents">0</p>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Checked Out Students</h3>
+                    <p id="checkedOutStudents">0</p>
+                </div>
+
+            </section>
+
+
+            <!-- ================= HOSTEL ANALYTICS ================= -->
+
+            <section class="booking-section">
+
+                <div class="booking-header">
+
+                    <div>
+
+                        <h2>
+                            Hostel Analytics
+                        </h2>
+
+                        <p>
+                            Live hostel statistics
+                        </p>
+
+                    </div>
 
                 </div>
 
+                <div class="chart-grid">
 
-                <div class="dashboard-card">
+                    <div class="chart-card">
 
-                    <h3>Pending Bookings</h3>
+                        <h3>
+                            Room Occupancy
+                        </h3>
 
-                    <p id="pendingBookings">
-                        0
-                    </p>
+                        <canvas id="roomChart"></canvas>
 
-                </div>
+                    </div>
 
+                    <div class="chart-card">
 
-                <div class="dashboard-card">
+                        <h3>
+                            Student Statistics
+                        </h3>
 
-                    <h3>Confirmed Bookings</h3>
+                        <canvas id="studentChart"></canvas>
 
-                    <p id="confirmedBookings">
-                        0
-                    </p>
+                    </div>
 
                 </div>
 
@@ -140,7 +189,6 @@
 
                     </div>
 
-
                     <input
                         type="text"
                         id="searchBooking"
@@ -160,38 +208,17 @@
 
                             <tr>
 
-                                <th>
-                                    Name
-                                </th>
-
-                                <th>
-                                    Phone
-                                </th>
-
-                                <th>
-                                    Email
-                                </th>
-
-                                <th>
-                                    Room Type
-                                </th>
-
-                                <th>
-                                    Assigned Room
-                                </th>
-
-                                <th>
-                                    Status
-                                </th>
-
-                                <th>
-                                    Action
-                                </th>
+                                <th>Name</th>
+                                <th>Phone</th>
+                                <th>Email</th>
+                                <th>Room Type</th>
+                                <th>Assigned Room</th>
+                                <th>Status</th>
+                                <th>Action</th>
 
                             </tr>
 
                         </thead>
-
 
                         <tbody id="bookingTableBody">
 
@@ -218,6 +245,7 @@
 
     <!-- ================= JAVASCRIPT ================= -->
 
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="admin.js"></script>
 
 </body>
