@@ -4,7 +4,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Sraa Hostel Admin Dashboard</title>
 
     <link rel="stylesheet" href="admin.css">
@@ -49,7 +48,6 @@
 
         </aside>
 
-
         <!-- ================= MAIN CONTENT ================= -->
 
         <main class="main-content">
@@ -60,10 +58,7 @@
 
                 <div>
                     <h1>Dashboard</h1>
-
-                    <p>
-                        Welcome to Sraa Hostel Admin Panel
-                    </p>
+                    <p>Welcome to Sraa Hostel Admin Panel</p>
                 </div>
 
                 <div class="admin-profile">
@@ -74,15 +69,13 @@
 
                     <button
                         id="logoutBtn"
-                        class="logout-btn"
-                    >
+                        class="logout-btn">
                         Logout
                     </button>
 
                 </div>
 
             </header>
-
 
             <!-- ================= DASHBOARD ANALYTICS ================= -->
 
@@ -120,7 +113,6 @@
 
             </section>
 
-
             <!-- ================= HOSTEL ANALYTICS ================= -->
 
             <section class="booking-section">
@@ -128,15 +120,8 @@
                 <div class="booking-header">
 
                     <div>
-
-                        <h2>
-                            Hostel Analytics
-                        </h2>
-
-                        <p>
-                            Live hostel statistics
-                        </p>
-
+                        <h2>Hostel Analytics</h2>
+                        <p>Live hostel statistics</p>
                     </div>
 
                 </div>
@@ -144,61 +129,54 @@
                 <div class="chart-grid">
 
                     <div class="chart-card">
-
-                        <h3>
-                            Room Occupancy
-                        </h3>
-
+                        <h3>Room Occupancy</h3>
                         <canvas id="roomChart"></canvas>
-
                     </div>
 
                     <div class="chart-card">
-
-                        <h3>
-                            Student Statistics
-                        </h3>
-
+                        <h3>Student Statistics</h3>
                         <canvas id="studentChart"></canvas>
-
                     </div>
 
                 </div>
 
             </section>
 
-
             <!-- ================= BOOKING MANAGEMENT ================= -->
 
             <section
                 class="booking-section"
-                id="bookings"
-            >
+                id="bookings">
 
                 <div class="booking-header">
 
                     <div>
+                        <h2>Booking Management</h2>
+                        <p>Manage hostel booking requests</p>
+                    </div>
 
-                        <h2>
-                            Booking Management
-                        </h2>
+                    <div class="booking-actions">
 
-                        <p>
-                            Manage hostel booking requests
-                        </p>
+                        <input
+                            type="text"
+                            id="searchBooking"
+                            placeholder="Search booking...">
+
+                        <button
+                            id="exportExcel"
+                            class="export-btn">
+                            📊 Export Excel
+                        </button>
+
+                        <button
+                            id="exportPDF"
+                            class="export-btn pdf-btn">
+                            📄 Export PDF
+                        </button>
 
                     </div>
 
-                    <input
-                        type="text"
-                        id="searchBooking"
-                        placeholder="Search booking..."
-                    >
-
                 </div>
-
-
-                <!-- ================= BOOKING TABLE ================= -->
 
                 <div class="table-container">
 
@@ -207,7 +185,6 @@
                         <thead>
 
                             <tr>
-
                                 <th>Name</th>
                                 <th>Phone</th>
                                 <th>Email</th>
@@ -215,7 +192,6 @@
                                 <th>Assigned Room</th>
                                 <th>Status</th>
                                 <th>Action</th>
-
                             </tr>
 
                         </thead>
@@ -242,6 +218,41 @@
 
     </div>
 
+    <!-- ================= TOAST ================= -->
+
+    <div id="toast" class="toast"></div>
+
+    <!-- ================= DELETE MODAL ================= -->
+
+    <div id="deleteModal" class="modal">
+
+        <div class="modal-content">
+
+            <h2>Delete Booking</h2>
+
+            <p>
+                Are you sure you want to delete this booking?
+            </p>
+
+            <div class="modal-buttons">
+
+                <button
+                    id="cancelDelete"
+                    class="cancel-btn">
+                    Cancel
+                </button>
+
+                <button
+                    id="confirmDelete"
+                    class="delete-btn">
+                    Delete
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
 
     <!-- ================= JAVASCRIPT ================= -->
 

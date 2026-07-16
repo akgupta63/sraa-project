@@ -1,3 +1,5 @@
+const XLSX = require("xlsx");
+const PDFDocument = require("pdfkit");
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
@@ -846,6 +848,100 @@ app.delete(
   }
 );
 
+// ================= EXPORT BOOKINGS TO EXCEL =================
+
+app.get("/api/export/excel", protectAdmin, async (req, res) => {
+  try {
+    const bookings = await Booking.find().lean();
+
+    const data = bookings.map((b) => ({
+      Name: b.name,
+      Email: b.email,
+      Phone: b.phone,
+      RoomType: b.roomType,
+      Status: b.status,
+      AssignedRoom: b.assignedRoom || "-",
+      Date: new Date(b.createdAt).toLocaleDateString(),
+    }));
+
+    const workbook = XLSX.utils.book_new();
+    const worksheet = XLSX.utils.json_to_sheet(data);
+
+    XLSX.utils.book_append_sheet(workbook, worksheet, "Bookings");
+
+    const buffer = XLSX.write(workbook, {
+      type: "buffer",
+      bookType: "xlsx",
+    });
+
+    res.setHeader(
+      "Content-Disposition",
+      "attachment; filename=Bookings.xlsx"
+    );
+
+    res.setHeader(
+      "Content-Type",
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    );
+
+    res.send(buffer);
+  } catch (err) {
+    res.status(500).json({
+      success: false,
+      message: err.message,
+    });
+  }
+});
+
+
+// ================= EXPORT BOOKINGS TO PDF =================
+
+app.get("/api/export/pdf", protectAdmin, async (req, res) => {
+  try {
+    const bookings = await Booking.find();
+
+    const doc = new PDFDocument({ margin: 40 });
+
+    res.setHeader(
+      "Content-Disposition",
+      "attachment; filename=Bookings.pdf"
+    );
+
+    res.setHeader(
+      "Content-Type",
+      "application/pdf"
+    );
+
+    doc.pipe(res);
+
+    doc.fontSize(20).text("Sraa Hostel Bookings Report", {
+      align: "center",
+    });
+
+    doc.moveDown();
+
+    bookings.forEach((b, index) => {
+      doc
+        .fontSize(11)
+        .text(
+          `${index + 1}. ${b.name}
+Email : ${b.email}
+Phone : ${b.phone}
+Room : ${b.roomType}
+Status : ${b.status}
+Assigned : ${b.assignedRoom || "-"}
+-----------------------------------------`
+        );
+    });
+
+    doc.end();
+  } catch (err) {
+    res.status(500).json({
+      success: false,
+      message: err.message,
+    });
+  }
+});
 
 // ================= MONGODB CONNECTION =================
 

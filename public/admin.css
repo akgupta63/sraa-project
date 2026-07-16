@@ -564,3 +564,213 @@ tbody tr:hover {
     }
 
 }
+
+/* ==========================================
+   BOOKING ACTIONS
+========================================== */
+
+.booking-actions{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.export-btn{
+    border:none;
+    background:#2563eb;
+    color:#fff;
+    padding:10px 16px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:600;
+    transition:.3s;
+}
+
+.export-btn:hover{
+    background:#1d4ed8;
+    transform:translateY(-2px);
+}
+
+.pdf-btn{
+    background:#dc2626;
+}
+
+.pdf-btn:hover{
+    background:#b91c1c;
+}
+
+/* ==========================================
+   TOAST NOTIFICATION
+========================================== */
+
+.toast{
+    position:fixed;
+    top:25px;
+    right:25px;
+    min-width:300px;
+    max-width:420px;
+    padding:16px 20px;
+    border-radius:10px;
+    color:#fff;
+    font-size:15px;
+    font-weight:600;
+    opacity:0;
+    transform:translateY(-30px);
+    transition:.35s;
+    z-index:9999;
+    pointer-events:none;
+    box-shadow:0 12px 30px rgba(0,0,0,.25);
+}
+
+.toast.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.toast.success{
+    background:#16a34a;
+}
+
+.toast.error{
+    background:#dc2626;
+}
+
+.toast.info{
+    background:#2563eb;
+}
+
+/* ==========================================
+   RESPONSIVE BOOKING ACTIONS
+========================================== */
+
+@media(max-width:768px){
+
+    .booking-actions{
+        flex-direction:column;
+        align-items:stretch;
+    }
+
+    .export-btn{
+        width:100%;
+    }
+
+}
+
+/* ================= DELETE MODAL ================= */
+
+.modal{
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+background:rgba(0,0,0,.45);
+
+display:none;
+
+justify-content:center;
+
+align-items:center;
+
+z-index:99999;
+
+}
+
+.modal.show{
+
+display:flex;
+
+}
+
+.modal-content{
+
+background:#fff;
+
+padding:30px;
+
+border-radius:14px;
+
+width:380px;
+
+max-width:90%;
+
+text-align:center;
+
+animation:popup .25s ease;
+
+}
+
+.modal-content h2{
+
+margin-bottom:15px;
+
+color:#111827;
+
+}
+
+.modal-content p{
+
+margin-bottom:25px;
+
+color:#6b7280;
+
+line-height:1.5;
+
+}
+
+.modal-buttons{
+
+display:flex;
+
+justify-content:center;
+
+gap:15px;
+
+}
+
+.cancel-btn{
+
+border:none;
+
+background:#e5e7eb;
+
+padding:10px 20px;
+
+border-radius:8px;
+
+cursor:pointer;
+
+font-weight:bold;
+
+}
+
+.cancel-btn:hover{
+
+background:#d1d5db;
+
+}
+
+@keyframes popup{
+
+from{
+
+transform:scale(.8);
+
+opacity:0;
+
+}
+
+to{
+
+transform:scale(1);
+
+opacity:1;
+
+}
+
+}
